@@ -145,7 +145,22 @@ Ensure the following entry is set to avoid device reinstalls:
 
 ---
 
-## 5. Sysprep the Image
+## 5. Account Cleanup
+
+### 👤 Remove Custom Accounts
+
+You can either use `lusrmgr.msc` to delete custom accounts or run:
+
+```batch
+@echo off
+set LOGDIR=%~dp0\..\log
+net user [username] /delete > "%LOGDIR\rmdefacct.log" 2>&1
+rmdir /s/q c:\users\[username] >> "%LOGDIR\rmdefacct.log" 2>&1
+```
+
+---
+
+## 6. Sysprep the Image
 
 Navigate to the Cloudbase config directory:
 
@@ -157,21 +172,6 @@ Run Sysprep:
 
 ```powershell
 C:\Windows\System32\sysprep\sysprep.exe /generalize /oobe /unattend:Unattend.xml
-```
-
----
-
-## 6. Final Cleanup
-
-### 👤 Remove Custom Accounts
-
-You can either use `lusrmgr.msc` to delete custom accounts or run:
-
-```batch
-@echo off
-set LOGDIR=%~dp0\..\log
-net user [username] /delete > "%LOGDIR\rmdefacct.log" 2>&1
-rmdir /s/q c:\users\[username] >> "%LOGDIR\rmdefacct.log" 2>&1
 ```
 
 ---

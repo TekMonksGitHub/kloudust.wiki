@@ -18,10 +18,9 @@ This guide walks you through creating a Windows image optimized for Kloudust, us
 ## 1. Install Cloudbase-Init
 
 Download and install the **64-bit Cloudbase-Init MSI** package.
-
+* Ensure that the user running the installation is part of the `Administrators` group.
 * Choose **default options** during installation.
 * **Do not select** the “LocalSystem service” option.
-* Ensure that the user is part of `Admin` and `Administrators` group.
 
 ---
 
@@ -99,7 +98,7 @@ manage-bde -status
 ```
 
 **Reference:**
-[[Dell KB: BitLocker prevents Sysprep in 24H2](https://www.dell.com/community/en/conversations/image-assist/workaround-bitlocker-prevents-sysprep-on-vm-in-24h2/671aa8c40acd30163138f18b)](https://www.dell.com/community/en/conversations/image-assist/workaround-bitlocker-prevents-sysprep-on-vm-in-24h2/671aa8c40acd30163138f18b)
+[Dell KB: BitLocker prevents Sysprep in 24H2](https://www.dell.com/community/en/conversations/image-assist/workaround-bitlocker-prevents-sysprep-on-vm-in-24h2/671aa8c40acd30163138f18b)
 
 ---
 
@@ -107,7 +106,7 @@ manage-bde -status
 
 To avoid issues with disk resizing in the cloud:
 
-Follow the guide on [[OpenMetal documentation](https://openmetal.io/docs/manuals/engineers-notes/building-windows-cloud-images-on-openmetal)](https://openmetal.io/docs/manuals/engineers-notes/building-windows-cloud-images-on-openmetal) to safely delete the recovery partition.
+Follow the guide on [OpenMetal documentation](https://openmetal.io/docs/manuals/engineers-notes/building-windows-cloud-images-on-openmetal) to safely delete the recovery partition.
 
 ---
 

@@ -106,7 +106,7 @@ manage-bde -status
 
 To avoid issues with disk resizing in the cloud:
 
-Follow the guide on [OpenMetal documentation](https://openmetal.io/docs/manuals/engineers-notes/building-windows-cloud-images-on-openmetal) to safely delete the recovery partition.
+Follow the guide on [OpenMetal documentation](https://openmetal.io/docs/manuals/engineers-notes/building-windows-cloud-images-on-openmetal#correct-disk-configuration) to safely delete the recovery partition.
 
 ---
 

@@ -7,7 +7,7 @@ This guide walks you through creating a Windows image optimized for Kloudust, us
 
 ## ✅ Prerequisites
 
-* Windows OS (e.g., Windows 11)
+* Windows OS (e.g., Windows 11) installed from ISO image, Kloudust can be used to do this via ISO image option 
 * Administrator access
 * Internet access to download tools
 * QEMU tools installed (for `qemu-img`)

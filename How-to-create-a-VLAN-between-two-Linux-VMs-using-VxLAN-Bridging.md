@@ -1,6 +1,3 @@
-
-## 🌟 **How to Create a VLAN Between Linux Virtual Machines on Different Hosts**
-
 This guide walks you through the **manual commands** and **example usage** for each step.
 
 ---

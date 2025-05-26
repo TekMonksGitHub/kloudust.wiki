@@ -3,7 +3,7 @@ This guide covers the steps to configure NAT for VM endpoints in the [Tekmonks](
 
 ---
 
-## Step 1: Create the VxLAN for Internet Fleet
+## Step 1: Create the VxLAN for Internet Host Fleet
 
 Use the approach from the **createVLAN** script:
 
@@ -15,7 +15,7 @@ ip link set vinettest up
 
 ---
 
-## Step 2: Create the Internet Bridge
+## Step 2: Create the Internet Bridge on the host
 
 Create a bridge interface to connect the VxLAN:
 
@@ -38,7 +38,7 @@ ip addr add 10.0.0.1/24 dev vinettest_br
 
 ---
 
-## Step 3: Create Virtual Ethernet Pair (veth)
+## Step 3: Create Virtual Ethernet Pair (veth) on the host
 
 Set up a virtual Ethernet pair for VM connectivity:
 
@@ -63,7 +63,7 @@ ip link set vm_a netns <VM_NAMESPACE>
 
 ---
 
-## Step 4: Configure nftables for NAT
+## Step 4: Configure nftables for NAT on the host
 
 Start by flushing any existing nftables rules:
 
@@ -81,7 +81,7 @@ nft 'add chain nat prerouting { type nat hook prerouting priority -100; }'
 
 ---
 
-## Step 5: Configure SNAT (Source NAT)
+## Step 5: Configure SNAT (Source NAT) on the host
 
 Enable SNAT for outbound traffic from VMs to appear as originating from the internet-facing interface (`eno2`):
 
@@ -102,7 +102,7 @@ ip route add default via 10.0.0.1 dev vm_a
 
 ---
 
-## Step 7: Configure DNAT (Destination NAT) for Inbound Access
+## Step 7: Configure DNAT (Destination NAT) for Inbound Access on the host
 
 Configure DNAT to forward external traffic to the VM:
 
@@ -126,7 +126,7 @@ nft 'add rule nat prerouting ct state { established, related } accept;'
 
 ---
 
-## Example nftables NAT Ruleset
+## Example nftables NAT Ruleset at the host
 
 Here’s a complete **example ruleset**:
 

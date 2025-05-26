@@ -1,6 +1,6 @@
 # Welcome to the Kloudust Wiki!
 
 ## Guides   
-[How to create Windows image for Kloudust?](Windows-Image-Guide)
-[How to create a VLAN between two Linux VMs using VxLAN Bridging](How-to-create-a-VLAN-between-two-Linux-VMs-using-VxLAN-Bridging)
-[NAT Setup Guide Using nftables for Kloudust Cloud](NAT-Setup-Guide-Using-nftables-for-Kloudust-Cloud)
+[How to create Windows image for Kloudust?](Windows-Image-Guide)  
+[How to create a VLAN between two Linux VMs using VxLAN Bridging](How-to-create-a-VLAN-between-two-Linux-VMs-using-VxLAN-Bridging)  
+[NAT Setup Guide Using nftables for Kloudust Cloud](NAT-Setup-Guide-Using-nftables-for-Kloudust-Cloud)  

@@ -1,4 +1,4 @@
-This guide walks you through the **manual commands** and **example usage** for each step.
+This guide walks you through the **manual commands** and **example usage** for each step. This is useful for Virtual Networks for [Tekmonks](https://tekmonks.com) [Kloudust](https://tekmonks.com/apps/tekmonks/index.html?.=aHR0cHM6Ly90ZWttb25rcy5jb20vYXBwcy90ZWttb25rcy9sYW5kaW5nLmh0bWw/cHJvZHVjdF9wYXRoPS4vcHJvZHVjdHMva2xvdWR1c3QubWQmbWVudV9wYXRoPS5tZW51cy9lbg==) cloud.
 
 ---
 

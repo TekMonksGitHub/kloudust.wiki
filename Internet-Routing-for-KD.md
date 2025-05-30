@@ -4,7 +4,7 @@
   (This is covered in a separate topic, typically involving inter-host VxLAN bridging and dynamic routing protocols like BGP or static routes.)
 
 * **Host assumption**
-  The host assumes that the public IP assigned to the VM always terminates on the host itself—either through BGP, a directly connected router, or inter-host VxLAN switching.
+  The host assumes that the public IP assigned to the VM always terminates on the host itself - either through BGP, a directly connected router, or inter-host VxLAN switching.
 
 ---
 

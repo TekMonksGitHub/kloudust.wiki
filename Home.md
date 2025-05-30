@@ -6,3 +6,5 @@
 ★ [How to create a VLAN between two Linux VMs using VxLAN Bridging](How-to-create-a-VLAN-between-two-Linux-VMs-using-VxLAN-Bridging)  
 
 ★ [NAT Setup Guide Using nftables for Kloudust Cloud](NAT-Setup-Guide-Using-nftables-for-Kloudust-Cloud)  
+
+★ [Internet IP Routing for Kloudust](Internet-Routing-for-KD)  

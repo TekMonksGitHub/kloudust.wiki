@@ -3,6 +3,8 @@
 
 ---
 
+These commands must be run on the host which is hosting the Virtual Machine. 
+
 **Step 1: Load the Kernel Module for Bridge Filtering**
 Enable `br_netfilter` to let nftables inspect bridged traffic.
 

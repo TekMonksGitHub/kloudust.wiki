@@ -63,3 +63,4 @@ sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> drop
 * Created a bridge-level `nftables` table and chain.
 * Added a drop rule for the VM’s IP address.
 
+Reference: https://serverfault.com/questions/858556/transparent-firewall-with-nftables-and-vlans

@@ -109,9 +109,9 @@ ip link set up dev vm_a
 
 ### **Key advantages of the approach**
 
-✅ **Explicit control**: Only intended traffic for remote VMs uses the VxLAN tunnel.
-✅ **Efficient bridging**: Reduces flooding of unknown traffic by telling the bridge exactly how to forward frames.
-✅ **No need for NAT**: The VM directly uses the public IP, routed via the VxLAN link.
+✅ **Explicit control**: Only intended traffic for remote VMs uses the VxLAN tunnel.  
+✅ **Efficient bridging**: Reduces flooding of unknown traffic by telling the bridge exactly how to forward frames.  
+✅ **No need for NAT**: The VM directly uses the public IP, routed via the VxLAN link.  
 
 
 

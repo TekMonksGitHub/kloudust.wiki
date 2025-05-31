@@ -85,6 +85,13 @@ nft 'add chain nat prerouting { type nat hook prerouting priority -100; }'
 
 Enable SNAT for outbound traffic from VMs to appear as originating from the internet-facing interface (`eno2`):
 
+Make sure IP forwarding is enabled on the host.
+```bash
+sysctl -w net.ipv4.ip_forward=1
+```
+
+Then issue these commands.
+
 ```bash
 nft 'add rule nat postrouting ip saddr 10.0.0.0/24 ip daddr != 10.0.0.0/24 oif eno2 masquerade;'
 nft 'add rule nat postrouting ct state { established, related } accept;'

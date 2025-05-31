@@ -1,0 +1,63 @@
+
+**🔒 How to Firewall a VM Routed via a Linux Bridge**
+
+---
+
+**Step 1: Load the Kernel Module for Bridge Filtering**
+Enable `br_netfilter` to let nftables inspect bridged traffic.
+
+```bash
+sudo modprobe br_netfilter
+```
+
+Make this persistent across reboots:
+
+```bash
+echo "br_netfilter" | sudo tee /etc/modules-load.d/br_netfilter.conf
+```
+
+---
+
+**Step 2: Create a New nftables Table**
+Create a `bridge` table for bridge-level firewall rules.
+
+```bash
+sudo nft add table bridge filter
+```
+
+---
+
+**Step 3: Create a Forwarding Chain in the Table**
+Add a `forward` chain to manage traffic across the bridge.
+
+```bash
+sudo nft add chain bridge filter forward { type filter hook forward priority -200\; policy accept\; }
+```
+
+---
+
+**Step 4: Add a Default Counter Rule**
+Count all forwarded traffic (for monitoring).
+
+```bash
+sudo nft add rule bridge filter forward counter
+```
+
+---
+
+**Step 5: Add a Rule to Drop Traffic to the VM**
+Replace `<ip_to_firewall>` with the VM’s IP address.
+
+```bash
+sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> tcp dport <port_to_allow> accept
+sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> drop
+```
+
+---
+
+**✅ Recap:**
+
+* Loaded kernel module for bridge traffic filtering.
+* Created a bridge-level `nftables` table and chain.
+* Added a drop rule for the VM’s IP address.
+

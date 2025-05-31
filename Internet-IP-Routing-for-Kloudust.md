@@ -9,7 +9,7 @@
 
 ---
 
-### **Step 1: Create the VxLAN Tunnel**
+### **Step 1: Create the VxLAN Tunnel for the Internet Traffic**
 
 #### On **host1**
 
@@ -27,7 +27,7 @@ ip link set up dev vinetrouter
 
 ---
 
-### **Step 2: Create the Bridge**
+### **Step 2: Create the Bridge for the Internet Traffic**
 
 #### On **both hosts**
 

@@ -1,4 +1,4 @@
-## Internet IP to Host Routing
+## Internet IP to VM Routing
 
 ### **Scenario**
 

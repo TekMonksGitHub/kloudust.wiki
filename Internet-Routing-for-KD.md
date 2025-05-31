@@ -1,51 +1,117 @@
-### Internet IP to Host Routing
+## Internet IP to Host Routing
 
-* **Host VxLAN to route public IP from one host to another**
-  (This is covered in a separate topic, typically involving inter-host VxLAN bridging and dynamic routing protocols like BGP or static routes.)
+### **Scenario**
 
-* **Host assumption**
-  The host assumes that the public IP assigned to the VM always terminates on the host itself - either through BGP, a directly connected router, or inter-host VxLAN switching.
-
----
-
-### Host IP to VM VxLAN Design
-
-* **IP Pool for VMs**
-  Use `10.255.0.0/16` as the internal network for routing internet traffic to and from VMs.
-
-  * This subnet supports up to 65,536 VM IPs on a single host.
-  * These IPs are not shared across hosts.
-
-* **IP Address Management**
-
-  * When a VM is added, assign an IP from this pool to the bridge interface.
-  * When a VM is deleted, release the IP back to the available pool.
-  * This IP allocation table should be maintained per host in the Kloudust Database (`KD DB`).
-
-* **Commands for Managing IP Assignments**
-
-  * **Assigning an IP when creating a VM:**
-
-    ```
-    # Example pseudo-command to get a free IP for a new VM
-    assigned_ip=dbLayer.getHostFreeInetBridgeIP(host)
-    ```
-  * **Releasing an IP when deleting a VM:**
-
-    ```bash
-    # Example pseudo-command to release the IP
-    assigned_ip=dbLayer.releseHostInetBridgeIP(host, deleted_ip)
-    ```
-
-* **Integration with `createVM` Command**
-  The `createVM` command should:
-
-  * Fetch a free bridge IP for public routing by querying the host’s IP pool table.
-  * Assign this IP to the VM’s bridge interface as part of the provisioning process.
+* **Host1**: 91.232.105.77
+* **Host2**: 109.236.83.38
+* **Public IP to assign to VM**: 109.236.83.42
+* **VM** is running on **host1** but the IP **terminates on host2**.
 
 ---
 
-### Next Steps: NAT Setup
+### **Step 1: Create the VxLAN Tunnel**
 
-For host-to-VM public IP routing, follow the detailed NAT setup guide:
-[NAT Setup Guide Using nftables for Kloudust Cloud](NAT-Setup-Guide-Using-nftables-for-Kloudust-Cloud).
+#### On **host1**
+
+```bash
+ip link add vinetrouter type vxlan id 42 dev eno2 dstport 0
+ip link set up dev vinetrouter
+```
+
+#### On **host2**
+
+```bash
+ip link add vinetrouter type vxlan id 42 dev eno2 dstport 0
+ip link set up dev vinetrouter
+```
+
+---
+
+### **Step 2: Create the Bridge**
+
+#### On **both hosts**
+
+```bash
+ip link add name vinetrouter_br type bridge
+ip link set up dev vinetrouter_br
+ip link set vinetrouter master vinetrouter_br
+```
+
+---
+
+### **Step 3: Add FDB Entries for VxLAN Peering**
+
+This step explicitly tells the bridge how to reach the remote host via VxLAN.
+
+#### On **host1**
+
+```bash
+# Add remote host2’s MAC to the bridge FDB
+bridge fdb append 00:00:00:00:00:00 dev vinetrouter dst 109.236.83.38
+```
+
+#### On **host2**
+
+```bash
+# Add remote host1’s MAC to the bridge FDB
+bridge fdb append 00:00:00:00:00:00 dev vinetrouter dst 91.232.105.77
+```
+
+The MAC **00:00:00:00:00:00** is a “wildcard” MAC entry – it works in VxLAN to enable traffic to any MAC address via the remote host’s VxLAN endpoint.
+
+---
+
+### **Step 4: Configure Public IP Routing and Proxy ARP on host2**
+
+On **host2**:
+
+```bash
+# Remove any existing route that might misroute the public IP block
+ip route del 109.236.83.0/24
+
+# Enable proxy ARP to respond to ARP queries for the public IP
+echo 1 | sudo tee /proc/sys/net/ipv4/conf/all/proxy_arp
+
+# Add a route for the public IP to go via the bridge
+ip route add 109.236.83.42/32 dev vinetrouter_br
+```
+
+---
+
+### **Step 5: Connect the VM on host1 to the Same Bridge**
+
+On **host1**:
+
+```bash
+# Create a veth pair
+ip link add vm_a type veth peer name vm_b
+
+# Add one end to the bridge
+ip link set vm_b master vinetrouter_br
+ip link set up dev vm_b
+
+# Move the other end to the VM's network namespace (or attach to VM directly)
+ip link set vm_a netns <VM_PID_or_name>
+```
+
+---
+
+### **Step 6: Assign the Public IP to the VM Interface**
+
+Inside the **VM**:
+
+```bash
+ip addr add 109.236.83.42/24 dev vm_a
+ip link set up dev vm_a
+```
+
+---
+
+### **Key advantages of the approach**
+
+✅ **Explicit control**: Only intended traffic for remote VMs uses the VxLAN tunnel.
+✅ **Efficient bridging**: Reduces flooding of unknown traffic by telling the bridge exactly how to forward frames.
+✅ **No need for NAT**: The VM directly uses the public IP, routed via the VxLAN link.
+
+
+

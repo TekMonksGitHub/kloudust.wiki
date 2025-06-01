@@ -107,7 +107,7 @@ ip link set up dev vm_a
 
 Add default route via the internet IP, this ensures the outbound traffic flows out to the internet
 ```bash
-ip route add default via 109.236.83.42 dev vm_a
+ip route add default via 0.0.0.0 dev vm_a
 ```
 
 ---

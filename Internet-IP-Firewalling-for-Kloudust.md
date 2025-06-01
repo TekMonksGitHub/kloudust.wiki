@@ -58,7 +58,13 @@ sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> drop
 
 **Step 6: Add a Rule to Drop Traffic from the VM**
 
-Allow traffic to IP `<ip_to_allow_traffic_to>` and drop all other traffic otherwise. The interface `vm_b` below is the peer of the VM's ethernet plugged into the bridge on the host. `<ip_to_allow_traffic_to>` could also be a list of IPs separated by commas. 
+Allow traffic to IP `<ip_to_allow_traffic_to>` and drop all other traffic otherwise. `<ip_to_allow_traffic_to>` could also be a list of IPs separated by commas. Replace `<ip_to_firewall>` with the VM’s IP address.
+
+```bash
+sudo nft add rule bridge filter forward ip saadr <ip_to_firewall> ip daddr != { 8.8.8.8 } drop
+```
+
+The following could also be used. The interface `vm_b` below is the peer of the VM's ethernet plugged into the bridge on the host.
 
 ```bash
 sudo nft add rule bridge filter forward iif "vm_b" ip daddr != { <ip_to_allow_traffic_to> } drop

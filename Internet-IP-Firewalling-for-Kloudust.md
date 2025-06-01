@@ -48,6 +48,7 @@ sudo nft add rule bridge filter forward counter
 ---
 
 **Step 5: Add a Rule to Drop Traffic to the VM**  
+
 Replace `<ip_to_firewall>` with the VM’s IP address.
 
 ```bash

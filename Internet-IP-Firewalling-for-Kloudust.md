@@ -49,11 +49,10 @@ sudo nft add rule bridge filter forward counter
 
 **Step 5: Add a Rule to Drop Traffic to the VM**  
 
-Replace `<ip_to_firewall>` with the VM’s IP address.
+Replace `<ip_to_firewall>` with the VM’s IP address. The `<port_to_allow>` could also be a list of ports separated by commas.
 
 ```bash
-sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> tcp dport <port_to_allow> accept
-sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> drop
+sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> tcp dport != { <port_to_allow> } drop
 ```
 
 **Step 6: Add a Rule to Drop Traffic from the VM**

@@ -55,6 +55,15 @@ sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> tcp dport <por
 sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> drop
 ```
 
+**Step 6: Add a Rule to Drop Traffic from the VM**
+
+Allow traffic to IP `<ip_to_stop_traffic_to>` and drop all other traffic otherwise.
+
+```bash
+sudo nft add rule bridge filter forward iif "vminettestb" ip daddr <ip_to_stop_traffic_to> accept
+sudo nft add rule bridge filter forward iif "vminettestb" drop
+```
+
 ---
 
 **✅ Recap:**
@@ -62,5 +71,6 @@ sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> drop
 * Loaded kernel module for bridge traffic filtering.
 * Created a bridge-level `nftables` table and chain.
 * Added a drop rule for the VM’s IP address.
+* Added a drop rule for outgoing traffic from the VM's IP address.
 
 Reference: https://serverfault.com/questions/858556/transparent-firewall-with-nftables-and-vlans

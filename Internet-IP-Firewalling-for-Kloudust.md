@@ -55,6 +55,8 @@ Replace `<ip_to_firewall>` with the VM’s IP address. The `<port_to_allow>` cou
 sudo nft add rule bridge filter forward ip daddr <ip_to_firewall> tcp dport != { <port_to_allow> } drop
 ```
 
+---
+
 **Step 6: Add a Rule to Drop Traffic from the VM**
 
 Allow traffic to IP `<ip_to_allow_traffic_to>` and drop all other traffic otherwise. `<ip_to_allow_traffic_to>` could also be a list of IPs separated by commas. Replace `<ip_to_firewall>` with the VM’s IP address.

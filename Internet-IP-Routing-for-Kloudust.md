@@ -96,12 +96,13 @@ ip link set vm_a netns <VM_PID_or_name>
 
 ---
 
-### **Step 6: Assign the Public IP to the VM Interface**
+### **Step 6: Assign the Public IP to the VM Interface and reduce MTU to 1200 as the tunnel's MTU will be 1500 usually**
 
 Inside the **VM**:
 
 ```bash
 ip addr add 109.236.83.42/24 dev vm_a
+ip link set mtu 1200 dev vm_a
 ip link set up dev vm_a
 ```
 

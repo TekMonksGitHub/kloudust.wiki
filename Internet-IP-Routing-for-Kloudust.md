@@ -14,15 +14,15 @@
 #### On **host1**
 
 ```bash
-ip link add vinetrouter type vxlan id 42 dev eno2 dstport 0
-ip link set up dev vinetrouter
+ip link add vxinet type vxlan id 42 dev eno2 dstport 0
+ip link set up dev vxinet
 ```
 
 #### On **host2**
 
 ```bash
-ip link add vinetrouter type vxlan id 42 dev eno2 dstport 0
-ip link set up dev vinetrouter
+ip link add vxinet type vxlan id 42 dev eno2 dstport 0
+ip link set up dev vxinet
 ```
 
 ---
@@ -32,9 +32,9 @@ ip link set up dev vinetrouter
 #### On **both hosts**
 
 ```bash
-ip link add name vinetrouter_br type bridge
-ip link set up dev vinetrouter_br
-ip link set vinetrouter master vinetrouter_br
+ip link add name vxinet_br type bridge
+ip link set up dev vxinet_br
+ip link set vxinet master vxinet_br
 ```
 
 ---
@@ -47,14 +47,14 @@ This step explicitly tells the bridge how to reach the remote host via VxLAN.
 
 ```bash
 # Add remote host2’s MAC to the bridge FDB
-bridge fdb append 00:00:00:00:00:00 dev vinetrouter dst 109.236.83.38
+bridge fdb append 00:00:00:00:00:00 dev vxinet dst 109.236.83.38
 ```
 
 #### On **host2**
 
 ```bash
 # Add remote host1’s MAC to the bridge FDB
-bridge fdb append 00:00:00:00:00:00 dev vinetrouter dst 91.232.105.77
+bridge fdb append 00:00:00:00:00:00 dev vxinet dst 91.232.105.77
 ```
 
 The MAC **00:00:00:00:00:00** is a “wildcard” MAC entry – it works in VxLAN to enable traffic to any MAC address via the remote host’s VxLAN endpoint.
@@ -73,7 +73,7 @@ ip route del 109.236.83.0/24
 echo 1 | sudo tee /proc/sys/net/ipv4/conf/all/proxy_arp
 
 # Add a route for the public IP to go via the bridge (this may not be needed)
-ip route add 109.236.83.42/32 dev vinetrouter_br
+ip route add 109.236.83.42/32 dev vxinet_br
 ```
 
 ---
@@ -87,7 +87,7 @@ On **host1**:
 ip link add vm_a type veth peer name vm_b
 
 # Add one end to the bridge
-ip link set vm_b master vinetrouter_br
+ip link set vm_b master vxinet_br
 ip link set up dev vm_b
 
 # Move the other end to the VM's network namespace (or attach to VM directly)

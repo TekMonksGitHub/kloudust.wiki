@@ -72,7 +72,7 @@ ip route del 109.236.83.0/24
 # Enable proxy ARP to respond to ARP queries for the public IP
 echo 1 | sudo tee /proc/sys/net/ipv4/conf/all/proxy_arp
 
-# Add a route for the public IP to go via the bridge (this may not be needed)
+# Add a route for the public IP to go via the bridge (this is *needed*)
 ip route add 109.236.83.42/32 dev vxinet_br
 ```
 

@@ -114,7 +114,8 @@ ip route add default via 0.0.0.0 dev vm_a
 ```
 
 ### **Step 7: Adjust the MTUs**
-This is needed because the IP traffic is being tunneled over TCP. So the MTU of the host adaptor needs to be larger than VM smaller to allow packets to be tunneled properly as additional VxLAN headers are added to the VM packet to ensure it gets tunneled.
+This requirement exists because Layer-2 Ethernet frames are encapsulated inside IP packets (Layer-3) when transmitted over a VxLAN tunnel. The encapsulation process adds extra headers (VxLAN, UDP, and IP) on top of the original Ethernet frame, increasing the total packet size. To prevent fragmentation or packet drops, the physical host interface (underlay) must be configured with a higher MTU than the virtual machine’s interface (overlay). This ensures the VM’s packets, once encapsulated with the additional headers, can be transmitted end-to-end without exceeding the host adaptor’s MTU.
+<img width="826" height="513" alt="image" src="https://github.com/user-attachments/assets/d3b19a16-14a4-45eb-8fda-edc2798125e3" />
 
 On **host1** and **host2**
 

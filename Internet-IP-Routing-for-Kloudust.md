@@ -1,5 +1,7 @@
 ## Internet IP to VM Routing
 
+<img width="3179" height="682" alt="image" src="https://github.com/user-attachments/assets/d08b05ca-fb8b-483a-a143-1412466f89b5" />
+
 ### **Scenario**
 
 * **Host1**: 91.232.105.77

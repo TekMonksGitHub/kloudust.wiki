@@ -105,13 +105,26 @@ Inside the **VM**:
 
 ```bash
 ip addr add 109.236.83.42/24 dev vm_a
-ip link set mtu 1200 dev vm_a
 ip link set up dev vm_a
 ```
 
 Add default route via the interface connected to the internet VxLAN bridge, this ensures the outbound traffic flows out to the internet
 ```bash
 ip route add default via 0.0.0.0 dev vm_a
+```
+
+### **Step 7: Adjust the MTUs**
+This is needed because the IP traffic is being tunneled over TCP. So the MTU of the host adaptor needs to be larger than VM smaller to allow packets to be tunneled properly as additional VxLAN headers are added to the VM packet to ensure it gets tunneled.
+
+On **host1** and **host2**
+
+```bash
+ip link set mtu 1500 eno2
+```
+
+Inside the **VM**:
+```bash
+ip link set mtu 1200 dev vm_a
 ```
 
 ---

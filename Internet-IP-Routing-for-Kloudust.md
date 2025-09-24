@@ -1,6 +1,6 @@
 ## Internet IP to VM Routing
 
-<img width="3179" height="682" alt="image" src="https://github.com/user-attachments/assets/d08b05ca-fb8b-483a-a143-1412466f89b5" />
+<img width="3179" height="682" alt="image" src="https://github.com/user-attachments/assets/fd7ca7d3-f6f9-49f7-bff0-075a3ca6dc49" />
 
 ### **Scenario**
 

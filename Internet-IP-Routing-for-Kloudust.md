@@ -61,7 +61,10 @@ The MAC **00:00:00:00:00:00** is a “wildcard” MAC entry – it works in VxLA
 
 ---
 
-### **Step 4: Configure Public IP Routing and Proxy ARP on host2 (this assumes IP to assign to the VM i.e. 109.236.83.42 terminates on host2's network card)**
+### **Step 4: Configure Public IP Routing and Proxy ARP on host2**
+This assumes IP to assign to the VM i.e. 109.236.83.42 terminates on the host2's network card. 
+
+Else run these steps on the host where the IP terminates, assuming VxLAN, FDB and Bridge were also created on that host as per the steps above.
 
 On **host2**:
 

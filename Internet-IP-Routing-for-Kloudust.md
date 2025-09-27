@@ -74,15 +74,18 @@ On **host2**:
 # Remove any existing route that might misroute the public IP block
 ip route del 109.236.83.0/24
 
-# Enable proxy ARP, packet forwarding etc (not needed strictly, can be skipped)
+# Add a route for the public IP to go via the bridge 
+ip route add 109.236.83.42/32 dev vxinet_br
+```
+
+
+Enable proxy ARP, packet forwarding etc (not needed strictly, and can be skipped)
+```bash
 sudo echo 1 > /proc/sys/net/ipv4/conf/all/proxy_arp
 sudo echo 1 > /proc/sys/net/ipv4/ip_forward
 echo 'net.ipv4.conf.eth0.proxy_arp = 1' >> /etc/sysctl.conf
 echo "\nnet.ipv4.ip_forward=1\n" >> /etc/sysctl.conf
 sysctl -p /etc/sysctl.conf
-
-# Add a route for the public IP to go via the bridge 
-ip route add 109.236.83.42/32 dev vxinet_br
 ```
 
 ---

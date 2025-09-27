@@ -77,7 +77,7 @@ ip route del 109.236.83.0/24
 # Add a route for the public IP to go via the bridge 
 ip route add 109.236.83.42/32 dev vxinet_br
 
-#Enable proxy ARP
+# Enable proxy ARP
 sudo echo 1 > /proc/sys/net/ipv4/conf/all/proxy_arp
 echo 'net.ipv4.conf.eth0.proxy_arp = 1' >> /etc/sysctl.conf
 sysctl -p /etc/sysctl.conf
